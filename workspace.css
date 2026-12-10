@@ -1,0 +1,72 @@
+/* The welcome view gives way to the full editor on the first import. */
+.studio { --primary: #19674e; }
+.brand-icon, .export-action:not(:disabled) { background: #19674e; color: white; }
+.brand-icon { border-radius: 9px; box-shadow: none; }
+.canvas-pane { background: #23332f; }
+.studio :is(button, a, input):focus-visible {
+  outline: 3px solid #4f9d84;
+  outline-offset: 3px;
+}
+.studio:has(.drop-card) {
+  background: #f4f5ef;
+  min-height: 100svh;
+  height: auto;
+  overflow: visible;
+}
+.studio:has(.drop-card) :is(.document-name, .header-actions button, .page-rail, .settings, .canvas-heading, .toolbar-wrap) {
+  display: none;
+}
+.studio:has(.drop-card) .header-actions { margin-left: auto; }
+.workspace:has(.drop-card) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 6vw, 84px);
+}
+.canvas-pane:has(.drop-card) {
+  width: min(100%, 900px);
+  margin: 0;
+  background-color: #fcfcf8;
+  background-image: radial-gradient(#c9d4c9 1px, transparent 1px);
+  background-size: 19px 19px;
+  border: 1px solid #c6d1c6;
+  border-radius: 24px;
+  box-shadow: 0 16px 48px #283e270c;
+}
+.main-stage:has(.drop-card) { padding: clamp(20px, 5vw, 76px) 14px; }
+.drop-card {
+  display: flex;
+  text-align: center;
+  gap: 0;
+  align-items: center;
+  max-width: 100%;
+  width: min(100%, 570px);
+  background: #fcfcf8;
+  border: 1px dashed #99afa1;
+  border-radius: 17px;
+  padding: clamp(26px, 5vw, 56px) clamp(18px, 4vw, 48px);
+}
+.drop-symbol {
+  width: 54px; height: 66px; border-radius: 6px;
+  color: #22694e; background: #f4f8e9; border: 1px solid #87a690;
+  box-shadow: -5px 4px #e2ebcf, -6px 5px #a0b39c, -10px 8px #eff2e3, -11px 9px #b6c4af;
+  transform: rotate(-6deg); margin: 0 0 30px;
+}
+.drop-card h1 {
+  font: 500 clamp(32px, 5vw, 53px)/1.05 Georgia, serif;
+  letter-spacing: -.045em; color: #193b30; margin: 0 0 14px;
+}
+.drop-card p { max-width: 355px; color: #47594e; font-size: 16px; line-height: 1.5; margin: 0 0 25px; }
+.drop-card .choose-images {
+  background: #19674e; color: #fff; border: 0;
+  border-radius: 9px; padding: 0 22px; height: 46px; font-size: 15px; margin: 0;
+}
+.drop-card .choose-images:hover { background: #104e3b; }
+.drop-card .paste-hint, .drop-card .device-note { display: block; font-size: 12px; color: #546359; margin: 13px 0 0; }
+.drop-card .device-note { margin-top: 5px; }
+.canvas-pane.drag-over .drop-card { outline: 3px solid #19674e; background: #edf8ec; }
+@media (max-width: 600px) {
+  .workspace:has(.drop-card) { padding: 18px 12px; }
+  .drop-card p { font-size: 15px; }
+  .drop-card .choose-images { width: 100%; }
+}
